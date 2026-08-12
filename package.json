@@ -2,7 +2,7 @@
   "name": "printer",
   "description": "Node.js printer bindings",
   "version": "0.5.4",
-  "homepage": "https://github.com/tojocky/node-printer",
+  "homepage": "https://github.com/risleylima/node-printer-electron",
   "author": {
     "name": "Ion Lupascu",
     "url": "http://program-support.co.uk/",
@@ -14,11 +14,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/tojocky/node-printer.git"
+    "url": "git+https://github.com/risleylima/node-printer-electron.git"
   },
   "devDependencies": {
+    "node-gyp": "^10.1.0",
     "nodeunit": "*",
-    "prebuild": "^10.0.0"
+    "prebuild": "^13.0.1"
   },
   "engines": {
     "node": ">= 12.0.0"
@@ -32,7 +33,7 @@
   "binary": {
     "module_name": "node_printer",
     "module_path": "./lib/",
-    "host": "https://github.com/tojocky/node-printer/releases/download/",
+    "host": "https://github.com/risleylima/node-printer-electron/releases/download/",
     "remote_path": "v{version}"
   },
   "licenses": [

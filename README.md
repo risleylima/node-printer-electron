@@ -1,75 +1,46 @@
-node-printer
-============
-Native bind printers on POSIX and Windows OS from Node.js, electron and node-webkit.
+# node-printer
 
-<table>
-  <thead>
-    <tr>
-      <th>Linux</th>
-      <th>Windows</th>
-      <th>Dependencies</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center">
-        <a href="https://travis-ci.org/tojocky/node-printer"><img src="https://travis-ci.org/tojocky/node-printer.svg?branch=master"></a>
-      </td>
-      <td align="center">
-        <a href="https://ci.appveyor.com/project/tojocky/node-printer"><img src="https://ci.appveyor.com/api/projects/status/9y800f36wla35ee7?svg=true"></a>
-      </td>
-      <td align="center">
-        <a href="https://david-dm.org/tojocky/node-printer"><img src="https://david-dm.org/tojocky/node-printer.svg"></a>
-      </td>
-    </tr>
-  </tbody>
-</table>
+Native printer bindings for Node.js and Electron (POSIX via CUPS, Windows via Winspool).
 
-If you have a problem, ask question to [![Gitter](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/tojocky/node-printer?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge) or find/create a new [Github issue](https://github.com/tojocky/node-printer/issues)
+Fork of [tojocky/node-printer](https://github.com/tojocky/node-printer) with Electron 42+/V8 13+ and C++20 support. See [ELECTRON.md](ELECTRON.md).
 
-### Reason:
+### Features
 
-I was involved in a project where I need to print from Node.JS. This is the reason why I created this project and I want to share my code with others.
+* native wrappers for Windows and POSIX ([CUPS](https://www.cups.org/)) APIs
+* compatible with Node.js `>= 12` and modern Electron (rebuild with `@electron/rebuild` / `electron-builder install-app-deps`)
+* `getPrinters()` — enumerate installed printers with jobs and statuses
+* `getPrinter(printerName)` — specific/default printer info
+* `getPrinterDriverOptions(printerName)` ([POSIX](https://en.wikipedia.org/wiki/POSIX) only) — driver options (paper size, etc.)
+* `getSelectedPaperSize(printerName)` ([POSIX](https://en.wikipedia.org/wiki/POSIX) only) — default paper size
+* `getDefaultPrinterName()` — default printer name
+* `printDirect(options)` — send a job; supports [CUPS options](https://www.cups.org/doc/options.html) as a JS object
+* `printFile(options)` ([POSIX](https://en.wikipedia.org/wiki/POSIX) only) — print a file
+* `getSupportedPrintFormats()` — formats for `printDirect` (`RAW` and `TEXT` on all OSes)
+* `getJob(printerName, jobId)` — job info and status
+* `setJob(printerName, jobId, command)` — e.g. `'CANCEL'`
+* `getSupportedJobCommands()` — supported `setJob` commands (`'CANCEL'` on all OSes)
 
+### Install
 
-### Features:
-
-* no dependecies;
-* native method wrappers from Windows  and POSIX (which uses [CUPS 1.4/MAC OS X 10.6](http://cups.org/)) APIs;
-* compatible with node v0.8.x, 0.9.x and v0.11.x (with 0.11.9 and 0.11.13);
-* compatible with node-webkit v0.8.x and 0.9.2;
-* `getPrinters()` to enumerate all installed printers with current jobs and statuses;
-* `getPrinter(printerName)` to get a specific/default printer info with current jobs and statuses;
-* `getPrinterDriverOptions(printerName)` ([POSIX](http://en.wikipedia.org/wiki/POSIX) only) to get a specific/default printer driver options such as supported paper size and other info
-* `getSelectedPaperSize(printerName)` ([POSIX](http://en.wikipedia.org/wiki/POSIX) only) to get a specific/default printer default paper size from its driver options
-* `getDefaultPrinterName()` return the default printer name;
-* `printDirect(options)` to send a job to a specific/default printer, now supports [CUPS options](https://www.cups.org/doc/options.html) passed in the form of a JS object (see `cancelJob.js` example). To print a PDF from windows it is possible by using [node-pdfium module](https://github.com/tojocky/node-pdfium) to convert a PDF format into EMF and after to send to printer as EMF;
-* `printFile(options)`  ([POSIX](http://en.wikipedia.org/wiki/POSIX) only) to print a file;
-* `getSupportedPrintFormats()` to get all possible print formats for printDirect method which depends on OS. `RAW` and `TEXT` are supported from all OS-es;
-* `getJob(printerName, jobId)` to get a specific job info including job status;
-* `setJob(printerName, jobId, command)` to send a command to a job (e.g. `'CANCEL'` to cancel the job);
-* `getSupportedJobCommands()` to get supported job commands for setJob() depends on OS. `'CANCEL'` command is supported from all OS-es.
-
-
-### How to install:
 ```
 npm install printer
 ```
 
-### How to use:
+Host Electron apps should rebuild natives with `electron-builder install-app-deps` or `@electron/rebuild` (see [ELECTRON.md](ELECTRON.md)).
 
-See [examples](https://github.com/tojocky/node-printer/tree/master/examples)
+### How to use
 
-### Author(s):
+See [examples](./examples).
+
+### Author(s)
 
 * Ion Lupascu, ionlupascu@gmail.com
 
-### Contibutors:
+### Contributors
 
 * Thiago Lugli, @thiagoelg
 * Eko Eryanto, @ekoeryanto
 
-Feel free to download, test and propose new futures
+### License
 
-### License:
- [The MIT License (MIT)](http://opensource.org/licenses/MIT)
+[BSD](http://opensource.org/licenses/BSD-2-Clause) (see `package.json` / LICENSE if present)

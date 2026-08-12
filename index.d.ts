@@ -1,9 +1,9 @@
-// Type definitions for node-printer 0.4
+// Type definitions for node-printer 0.5.4
 // Definitions by:
 //                 goooseman <https://github.com/goooseman>
 // TypeScript Version: 3.7
 
-// https://github.com/tojocky/node-printer
+// https://github.com/risleylima/node-printer-electron
 
 /**
  * Data example from DNP DS RX1
