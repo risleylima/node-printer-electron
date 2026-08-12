@@ -1,7 +1,8 @@
 {
   "variables": {
     "module_name%": "node_printer",
-    "module_path%": "lib"
+    "module_path%": "lib",
+    "openssl_fips": ""
   },
   'targets': [
     {
@@ -18,9 +19,9 @@
     {
       'target_name': 'node_printer',
       'sources': [
-        # is like "ls -1 src/*.cc", but gyp does not support direct patterns on
-        # sources
-        '<!@(["python", "tools/getSourceFiles.py", "src", "cc"])'
+        'src/node_printer.cc',
+        'src/node_printer_win.cc',
+        'src/node_printer_posix.cc'
       ],
       'include_dirs' : [
         "<!(node -e \"require('nan')\")"
@@ -55,7 +56,35 @@
               '<!(cups-config --libs)'
             ]
           }
-        }]
+        }],
+        ['OS=="win"', {
+          "defines": [
+            "NOMINMAX" # allow std::min/max to work
+          ],
+          "cflags": [
+            "-O2"
+          ],
+          "msvs_settings": {
+            "VCCLCompilerTool": {
+              "AdditionalOptions": [ "-std:c++20", ],
+            },
+          },
+        }],
+        ['OS=="mac"', {
+          'cflags':[
+            "-stdlib=libc++"
+          ],
+          'xcode_settings': {
+            "OTHER_CPLUSPLUSFLAGS":["-std=c++20", "-stdlib=libc++"],
+            "OTHER_LDFLAGS": ["-stdlib=libc++"],
+            "MACOSX_DEPLOYMENT_TARGET": "14.0",
+          },
+        }],
+        ['OS=="linux"', {
+          'cflags_cc':[
+            "-std=c++20"
+          ]
+        }],
       ]
     }
   ]

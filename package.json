@@ -1,7 +1,7 @@
 {
   "name": "printer",
   "description": "Node.js printer bindings",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "homepage": "https://github.com/tojocky/node-printer",
   "author": {
     "name": "Ion Lupascu",
@@ -18,14 +18,13 @@
   },
   "devDependencies": {
     "nodeunit": "*",
-    "prebuild": "^10.0.0",
-    "prebuild-ci": "^3.1.0"
+    "prebuild": "^10.0.0"
   },
   "engines": {
-    "node": ">= 4.0.0"
+    "node": ">= 12.0.0"
   },
   "scripts": {
-    "install": "prebuild-install || node-gyp rebuild",
+    "install": "prebuild-install || echo \"printer: skip native build (use electron-rebuild / install-app-deps)\"",
     "prebuild": "prebuild --all --force --strip --verbose",
     "rebuild": "node-gyp rebuild",
     "test": "nodeunit test"
@@ -42,8 +41,9 @@
     }
   ],
   "main": "./lib/printer",
+  "types": "index.d.ts",
   "dependencies": {
-    "nan": "^2.14.1",
-    "prebuild-install": "^5.3.4"
+    "nan": "2.28.0",
+    "prebuild-install": "^7.1.2"
   }
 }
